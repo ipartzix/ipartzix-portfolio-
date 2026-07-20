@@ -40,7 +40,7 @@ This website serves as my **digital portfolio**, built to highlight:
 ## 🌍 Live Demo
 
 🟢 **Live Portfolio Link:**  
-[https://ipartzix.github.io/ipartzix-portfolio/](https://ipartzix-portfolio.vercel.app/)
+[https://ipartzix.github.io/ipartzix-portfolio/](https://ipartzix-portfolio.vercel.app)
 
 ---
 
