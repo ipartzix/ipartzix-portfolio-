@@ -3,579 +3,942 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Partha Paul | Portfolio</title>
-    <link
-      rel="icon"
-      href="https://i.pinimg.com/736x/d6/f1/8d/d6f18dcdfc48ef9c283fa8e68a5c7a9e.jpg"
-      type="image/png"
-    />
-    <!-- added perosnal logo -->
+    <title>Partha Paul | Machine Learning Engineer (MLE)</title>
+
+    <!-- Meta SEO & Open Graph -->
+    <meta name="description" content="Portfolio of Partha Paul - Machine Learning Engineer (MLE) specializing in PyTorch, Computer Vision, CNNs, Deep Learning, MLOps, and PostgreSQL. B.Tech CSE 7th Sem (CGPA 8.64)." />
+    <meta name="keywords" content="Partha Paul, Machine Learning Engineer, MLE, PyTorch, Deep Learning, CropDiseaseAI, CNN, Computer Vision, PostgreSQL, MLOps, BCI Research, Generative AI" />
+    <meta property="og:title" content="Partha Paul | Machine Learning Engineer (MLE)" />
+    <meta property="og:description" content="Building high-performance PyTorch Deep Learning architectures, CropDiseaseAI CNN models (95.47% test accuracy), and production data pipelines." />
+    <meta property="og:image" content="assets/profile.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://i.pinimg.com/736x/d6/f1/8d/d6f18dcdfc48ef9c283fa8e68a5c7a9e.jpg" type="image/png" />
+
+    <!-- Stylesheet & Google Fonts -->
     <link rel="stylesheet" href="styles.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <header class="header">
-      <div class="wrap">
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          aria-label="Toggle Dark/Light Mode"
-        >
-          ☀️
-        </button>
+    <!-- Top Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
-        <a class="brand" href="#home">
-          <img src="assets/profile.jpg" alt="Partha Paul" class="brand-img" />
-          <div>
-            <div class="brand-name">Partha Paul</div>
-            <div class="brand-tag">
-              Core CS · AI-ML Engineer · Systems Developer
-            </div>
+    <!-- Canvas Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Glowing Background Atmosphere -->
+    <div class="ambient-blob blob-1" aria-hidden="true"></div>
+    <div class="ambient-blob blob-2" aria-hidden="true"></div>
+    <div class="ambient-blob blob-3" aria-hidden="true"></div>
+
+    <!-- Header Navigation Bar -->
+    <header class="header" id="mainHeader" role="banner">
+      <div class="wrap">
+        <a class="brand" href="#home" id="brandLogo" aria-label="Partha Paul Home">
+          <div class="brand-avatar-wrapper">
+            <img src="assets/profile.jpg" alt="Partha Paul Profile" class="brand-img" />
+            <span class="online-status" title="Available for MLE Roles"></span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">Partha Paul<span class="dot">.</span></div>
+            <div class="brand-tag">Machine Learning Engineer (MLE) · PyTorch & DL</div>
           </div>
         </a>
-        <nav class="nav">
-          <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+
+        <nav class="nav" role="navigation" aria-label="Main Navigation">
           <ul id="navList" class="nav-list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#resume">Resume</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">MLE Projects</a></li>
+            <li><a href="#skills" class="nav-link">ML Stack</a></li>
+            <li><a href="#publications" class="nav-link">Publications</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
           </ul>
         </nav>
+
+        <div class="header-actions">
+          <button id="cmdSearchBtn" class="search-shortcut-btn" title="Quick Navigation Search (Ctrl+K)" aria-label="Open Search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Search</span>
+            <span class="kbd-badge">⌘K</span>
+          </button>
+
+          <!-- Modern Animated Light / Dark Switch -->
+          <button id="theme-toggle" class="theme-toggle-animated" aria-label="Toggle Theme" title="Switch Light/Dark Theme">
+            <div class="theme-toggle-handle">
+              <svg class="theme-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </div>
+          </button>
+
+          <button id="menuBtn" class="menu-btn icon-btn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <section id="home" class="hero">
-      <div class="hero-grid wrap">
-        <div class="hero-left">
-          <h1 class="anim-fade-in-up" style="animation-delay: 0.1s">
-            Hey there, I'm <span class="accent">Partha Paul</span>
-          </h1>
-          <h3 class="anim-fade-in-up" style="animation-delay: 0.2s">
-            Core CS Engineer | AI/ML Practitioner | Systems Developer
-          </h3>
-          <p class="anim-fade-in-up" style="animation-delay: 0.3s">
-            Turning big dreams into impactful code, one project at a time. I
-            build system-level software and AI/ML solutions with emphasis on
-            correctness, performance, and production-readiness.
-          </p>
-
-          <div class="cta-row anim-fade-in-up" style="animation-delay: 0.4s">
-            <a class="btn primary" href="assets/Partha_Paul_Resume.pdf" download
-              >Download Resume</a
-            >
-            <a class="btn outline" href="mailto:parthapaul2705@gmail.com"
-              >Email Me</a
-            >
-          </div>
-
-          <div
-            class="social-icons anim-fade-in-up"
-            style="animation-delay: 0.5s"
-          >
-            <a
-              href="https://github.com/ipartzix"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                alt="GitHub"
-              />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ipartzix"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"
-                alt="LinkedIn"
-              />
-            </a>
-            <a
-              href="https://www.instagram.com/ipartzix"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/174/174855.png"
-                alt="Instagram"
-              />
-            </a>
-            <a
-              href="https://www.facebook.com/ipartzix"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
-                alt="Facebook"
-              />
-            </a>
-            <a
-              href="https://www.youtube.com/@ipartzix"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
-                alt="YouTube"
-              />
-            </a>
-          </div>
-        </div>
-
-        <aside class="hero-right anim-fade-in-up" style="animation-delay: 0.2s">
-          <div class="profile-card">
-            <img src="assets/profile.jpg" alt="Partha" class="profile-large" />
-            <div class="profile-meta">
-              <div class="p-name">Partha Paul</div>
-              <div class="p-tag">Core CS Engineer · AI-ML Engineer </div>
+    <main id="main-content" role="main">
+      <!-- HERO SECTION -->
+      <section id="home" class="hero">
+        <div class="hero-grid wrap">
+          <div class="hero-left">
+            <div class="badge-status anim-fade-in-up">
+              <span class="pulsing-dot"></span> Open for Machine Learning Engineer (MLE) Roles
             </div>
-            <a class="pill" href="#projects">See Projects →</a>
-          </div>
-        </aside>
-      </div>
-    </section>
 
-    <section id="about" class="section">
-      <div class="wrap card reveal">
-        <h2>About Me</h2>
-        <p class="lead">
-          I’m a
-          <strong
-            >passionate and hardworking Computer Science Engineering
-            student</strong
-          >
-          (3rd year, 6th semester) driven by curiosity and a vision to create
-          technologies that solve real-world problems. I thrive under deadlines
-          and deliver clean, efficient, scalable code.
-        </p>
-        <p>
-          My mission is to master core CS fundamentals — from Operating Systems
-          and DBMS to advanced algorithms — and apply them to build
-          high-performance AI/ML and system-level applications. Outside
-          engineering, I enjoy photography, travel, and hardware tinkering (IoT
-          & robotics).
-        </p>
-      </div>
-    </section>
+            <h1 class="hero-title anim-fade-in-up" style="animation-delay: 0.1s">
+              Machine Learning Engineer <br />
+              <span class="gradient-text">Partha Paul</span>
+            </h1>
 
-    <section id="education" class="section">
-      <div class="wrap reveal">
-        <h2>Education</h2>
-        <div class="timeline">
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card">
-              <div class="edu-date">2023 – 2027 (Expected)</div>
-              <h3>B.Tech in Computer Science & Engineering</h3>
-              <p>
-                <strong>Global Institute of Management and Technology</strong>
-              </p>
-              <p class="edu-detail">Affiliated to MAKAUT, WB</p>
-              <div class="edu-score-pill">
-                Current CGPA: 8.64 (Till 6th Sem)
-              </div>
-            </div>
-          </div>
+            <h3 class="hero-subtitle anim-fade-in-up" style="animation-delay: 0.2s">
+              Deep Learning (PyTorch) · Computer Vision · MLOps · PostgreSQL Data Infrastructure
+            </h3>
 
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card">
-              <div class="edu-date">2023</div>
-              <h3>Higher Secondary (12th)</h3>
-              <p><strong>Chakdaha Purbachal Vidhyapith (HS)</strong></p>
-              <p class="edu-detail">WBCHSE | Stream: Pure Science</p>
-              <div class="edu-score-pill">Percentage: 68%</div>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card">
-              <div class="edu-date">2021</div>
-              <h3>Secondary (10th)</h3>
-              <p><strong>Chakdaha Purbachal Vidhyapith (HS)</strong></p>
-              <p class="edu-detail">
-                West Bengal Board of Secondary Education (WBBSE)
-              </p>
-              <div class="edu-score-pill">Percentage: 86%</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <div class="wrap">
-        <h2>Technical Competencies</h2>
-
-        <div class="skills-row-1">
-          <div class="skills-category card reveal">
-            <h3><span class="accent-icon">💻</span> Programming Languages</h3>
-            <div class="icon-grid">
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-                  alt="Java"
-                /><span>Java</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                  alt="Python"
-                /><span>Python</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"
-                  alt="C"
-                /><span>C</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
-                  alt="C++"
-                /><span>C++</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                  alt="JavaScript"
-                /><span>JavaScript</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://raw.githubusercontent.com/PKief/vscode-material-icon-theme/main/icons/verilog.svg"
-                  alt="Verilog"
-                />
-                <span>Verilog (HDL)</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                  alt="HTML5/CSS3"
-                /><span>HTML5/CSS3</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-category card reveal">
-            <h3><span class="accent-icon">💡</span> Core CS & Systems</h3>
-            <ul class="skills-list-grid">
-              <li>Data Structures & Algorithms (DSA)</li>
-              <li>Operating Systems (OS)</li>
-              <li>Database Management Systems (DBMS)</li>
-              <li>Computer Networks (CN)</li>
-              <li>Object-Oriented Programming (OOP)</li>
-              <li>Low-Level System Design</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="skills-row-2">
-          <div class="skills-category card reveal">
-            <h3><span class="accent-icon">🧠</span> AI/ML & Data</h3>
-            <div class="icon-grid">
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
-                  alt="TensorFlow"
-                /><span>TensorFlow</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"
-                  alt="NumPy"
-                /><span>NumPy</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg"
-                  alt="Pandas"
-                /><span>Pandas</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://raw.githubusercontent.com/opencv/opencv/master/samples/data/opencv-logo-white.png"
-                  alt="OpenCV"
-                /><span>OpenCV</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg"
-                  alt="Scikit-learn"
-                /><span>Scikit-learn</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                  alt="MySQL"
-                /><span>MySQL</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-category card reveal">
-            <h3><span class="accent-icon">🛠️</span> Tools & Platforms</h3>
-            <div class="icon-grid">
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                  alt="Git"
-                /><span>Git</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                  alt="GitHub"
-                /><span>GitHub</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
-                  alt="VS Code"
-                /><span>VS Code</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg"
-                  alt="IntelliJ"
-                /><span>IntelliJ</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"
-                  alt="Linux"
-                /><span>Linux</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg"
-                  alt="Flask"
-                /><span>Flask</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/clion/clion-original.svg"
-                  alt="CLion"
-                /><span>CLion</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pycharm/pycharm-original.svg"
-                  alt="PyCharm"
-                /><span>PyCharm</span>
-              </div>
-              <div class="icon-card">
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
-                  alt="Dev C++"
-                />
-                <span>Dev C++</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="projects" class="section">
-      <div class="wrap">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-          <article class="project-card">
-            <h3>Face Detection (OpenCV)</h3>
-            <p>
-              A Computer Vision project using Haar Cascade for real-time face
-              detection.
+            <p class="hero-desc anim-fade-in-up" style="animation-delay: 0.3s">
+              Specialized in training deep neural architectures (CNNs, Vision Transformers), engineering high-accuracy computer vision models (<strong>CropDiseaseAI: 95.47% test accuracy</strong>), optimizing model inference pipelines, and building robust PostgreSQL data backends.
             </p>
-            <div class="meta"><strong>Tech:</strong> Python · OpenCV</div>
-            <div class="links">
-              <a
-                href="https://github.com/ipartzix/Face-Detection-Using-OpenCV"
-                target="_blank"
-                >Code</a
-              >
+
+            <!-- Stats Highlight Bar -->
+            <div class="hero-stats-row anim-fade-in-up" style="animation-delay: 0.35s">
+              <div class="stat-item">
+                <div class="stat-val">95.47%</div>
+                <div class="stat-lbl">CropDiseaseAI Test Acc</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">2</div>
+                <div class="stat-lbl">IGI Global Papers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">PyTorch</div>
+                <div class="stat-lbl">Core DL Engine</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">7th Sem</div>
+                <div class="stat-lbl">B.Tech CSE (8.64)</div>
+              </div>
             </div>
-          </article>
 
-          <article class="project-card">
-            <h3>Instant PDF Merger</h3>
-            <p>
-              Utility to merge multiple PDF files with robust error handling and
-              efficient I/O.
-            </p>
-            <div class="meta"><strong>Tech:</strong> Python · PyPDF2</div>
-            <div class="links">
-              <a
-                href="https://github.com/ipartzix/instant-pdf-merger"
-                target="_blank"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Film Fusion</h3>
-            <p>
-              Responsive web app for exploring movies and shows. Front-end
-              routing and API integration.
-            </p>
-            <div class="meta">
-              <strong>Tech:</strong> JavaScript · React/Next.js
-            </div>
-            <div class="links">
-              <a href="https://film-fusion-001.vercel.app/" target="_blank"
-                >Live</a
-              >
-              ·
-              <a href="https://github.com/ipartzix/Film-Fusion" target="_blank"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Custom OS Kernel Experiments</h3>
-            <p>
-              Bootloader and scheduler prototypes demonstrating memory
-              management and context switching.
-            </p>
-            <div class="meta"><strong>Tech:</strong> C · Assembly · QEMU</div>
-            <div class="links"><a href="#" target="_blank">Repo</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="resume" class="section">
-      <div class="wrap card">
-        <h2>Achievements and Certifications</h2>
-
-        <div class="two-col mt-20">
-          <div>
-            <h4>Achievements</h4>
-            <ul>
-              <li>Selected team for Smart India Hackathon (AI project)</li>
-              <li>OS kernel experiments and compiler prototypes</li>
-              <li>Active GitHub with systems and ML projects</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Certifications</h4>
-            <p>
-              <a
-                class="link"
-                href="https://learn.microsoft.com/en-us/users/ipartzix"
-                target="_blank"
-              >
-                View All Badges on Microsoft Learn →
+            <!-- Hero Action Buttons -->
+            <div class="cta-row anim-fade-in-up" style="animation-delay: 0.4s">
+              <a class="btn primary" href="assets/Partha_Paul_Resume.pdf" download id="downloadResumeBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download MLE Resume
               </a>
-            </p>
-            <ul>
-              <li>Completed learning paths from Microsoft Learn.</li>
-              <li>Azure AI Fundamentals</li>
-              <li>Foundations of Artificial Intelligence</li>
-              <li>Get started with C++</li>
-              <li>Get started with Python</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications" class="section">
-      <div class="wrap card">
-        <h2>Publications</h2>
-        <p>
-          <strong
-            >Training BCI-Based Assistive Technology for People with
-            Disabilities</strong
-          ><br />
-          Rupam Hazra, Parag Chatterjee, Soumen Ghosh, Partha Paul, Sudeep
-          Biswas — Global Institute of Management & Technology.
-        </p>
-        <p>
-          <a
-            class="link"
-            href="https://www.igi-global.com/affiliate/partha-paul/514208"
-            target="_blank"
-            >View profile & publication on IGI Global</a
-          >
-        </p>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="wrap">
-        <h2>Contact</h2>
-        <div class="two-col">
-          <div class="card">
-            <h4>Get in touch</h4>
-            <p>
-              I respond to serious internship and collaboration inquiries.
-              Include a short summary of your message.
-            </p>
-            <p>
-              <strong>Email:</strong>
-              <a class="link" href="mailto:parthapaul2705@gmail.com"
-                >parthapaul2705@gmail.com</a
-              >
-            </p>
-            <p>
-              <strong>Connect:</strong>
-              <a href="https://github.com/ipartzix" target="_blank">GitHub</a> ·
-              <a href="https://www.linkedin.com/in/ipartzix" target="_blank"
-                >LinkedIn</a
-              >
-            </p>
-          </div>
-          <form id="contactForm" class="card">
-            <h4>Send a quick message</h4>
-            <input id="c-name" type="text" placeholder="Your name" required />
-            <input
-              id="c-email"
-              type="email"
-              placeholder="Your email"
-              required
-            />
-            <textarea
-              id="c-message"
-              rows="6"
-              placeholder="Message"
-              required
-            ></textarea>
-            <div class="form-row">
-              <button class="btn primary" type="submit">Send</button>
-              <button class="btn outline" type="reset">Reset</button>
+              <a class="btn outline" href="https://github.com/ipartzix/CropDiseaseAI" target="_blank" rel="noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                CropDiseaseAI Repo
+              </a>
+              <button class="btn outline" id="copyEmailQuickBtn" title="Copy email to clipboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy Email
+              </button>
             </div>
-          </form>
-        </div>
-      </div>
-    </section>
 
-    <footer class="footer">
+            <!-- Social Links -->
+            <div class="social-bar anim-fade-in-up" style="animation-delay: 0.5s">
+              <span class="social-bar-label">PROFILES:</span>
+              <div class="social-icons-wrapper">
+                <a href="https://github.com/ipartzix" target="_blank" rel="noreferrer" class="social-icon-btn" title="GitHub">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" />
+                </a>
+                <a href="https://www.linkedin.com/in/ipartzix" target="_blank" rel="noreferrer" class="social-icon-btn" title="LinkedIn">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" />
+                </a>
+                <a href="https://www.instagram.com/ipartzix" target="_blank" rel="noreferrer" class="social-icon-btn" title="Instagram">
+                  <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" />
+                </a>
+                <a href="https://www.facebook.com/ipartzix" target="_blank" rel="noreferrer" class="social-icon-btn" title="Facebook">
+                  <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" />
+                </a>
+                <a href="https://www.youtube.com/@ipartzix" target="_blank" rel="noreferrer" class="social-icon-btn" title="YouTube">
+                  <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Interactive Widget -->
+          <div class="hero-right anim-fade-in-up" style="animation-delay: 0.2s">
+            <div class="hero-widget-container">
+              <div class="terminal-card">
+                <div class="terminal-header">
+                  <div class="terminal-dots">
+                    <span class="dot-btn dot-red"></span>
+                    <span class="dot-btn dot-yellow"></span>
+                    <span class="dot-btn dot-green"></span>
+                  </div>
+                  <div class="terminal-title">
+                    <span>CropDiseaseAI-inference.py</span>
+                  </div>
+                  <span class="t-badge">PyTorch / CUDA ACTIVE</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                  <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">python evaluate.py --model CropDiseaseAI --dataset test</span></div>
+                  <div class="t-line t-out">[INFO] Loading trained PyTorch CNN model from weights.pt...</div>
+                  <div class="t-line t-out">[DATASET] Testing 50,000+ plant leaf pathology images</div>
+                  <div class="t-line t-out">[RESULTS] <span class="t-success">Test Accuracy: 95.47%</span> | Loss: 0.1204</div>
+                  <div class="t-line t-out">[STACK] <span class="t-accent">PyTorch</span> · ResNet CNN · OpenCV · PostgreSQL</div>
+                  <div class="t-line t-out">[STATUS] B.Tech CSE (7th Sem) | CGPA 8.64 | 2 IGI Global Papers</div>
+                  <div class="t-line t-out"><span class="t-success">Model ready for edge & cloud MLE deployment.</span></div>
+                  <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">ready for real-time leaf disease inference...</span><span class="cursor-blink"></span></div>
+                </div>
+                <div class="terminal-actions">
+                  <span class="t-out" style="padding:0; font-size:0.75rem;">PyTorch · Computer Vision · PostgreSQL</span>
+                  <button class="btn primary sm" id="terminalRunBtn" style="font-size:0.75rem;">
+                    <span>Run Inference</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Profile Quick Card -->
+              <div class="profile-subcard glass-card">
+                <img src="assets/profile.jpg" alt="Partha Paul Avatar" class="profile-thumb-lg" />
+                <div>
+                  <div class="p-sub-name">Partha Paul</div>
+                  <div class="p-sub-role">Machine Learning Engineer (MLE)</div>
+                  <div class="p-sub-tags">
+                    <span class="p-tag-pill highlight-pill">PyTorch</span>
+                    <span class="p-tag-pill highlight-pill">CropDiseaseAI (95.47%)</span>
+                    <span class="p-tag-pill">PostgreSQL</span>
+                    <span class="p-tag-pill">7th Sem CSE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>About <span class="gradient-text">My MLE Specialization</span></h2>
+            <p class="section-subtitle">Focused Machine Learning Engineer (MLE) building end-to-end deep learning models, computer vision systems, and PostgreSQL data pipelines.</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="glass-card about-main-card reveal">
+              <p class="about-lead">
+                I am a <strong>Machine Learning Engineer (MLE)</strong> and 4th-year Computer Science Engineering student (<strong>7th Semester</strong>) at GIMT (CGPA 8.64). My expertise centers on <strong>PyTorch deep learning architectures</strong>, Computer Vision, and relational database systems using <strong>PostgreSQL</strong>.
+              </p>
+              <p>
+                My flagship ML work includes <a href="https://github.com/ipartzix/CropDiseaseAI" target="_blank" rel="noreferrer" style="color:var(--accent-cyan); font-weight:700;">CropDiseaseAI</a> — a PyTorch Convolutional Neural Network (CNN) that achieves <strong>95.47% test dataset accuracy</strong> for automated plant pathology detection. Additionally, I have co-authored <strong>2 peer-reviewed academic research publications</strong> in IGI Global exploring Brain-Computer Interfaces (BCI) and Culturally Sensitive Generative AI.
+              </p>
+
+              <div class="highlight-box-grid">
+                <div class="h-box">
+                  <div class="h-icon-svg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch Icon" /></div>
+                  <div class="h-title">PyTorch & Deep Learning</div>
+                  <div class="h-desc">Designing CNN architectures, transfer learning (ResNet), loss optimization, and PyTorch training pipelines.</div>
+                </div>
+                <div class="h-box">
+                  <div class="h-icon-svg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV Icon" /></div>
+                  <div class="h-title">Computer Vision (CropDiseaseAI)</div>
+                  <div class="h-desc">Engineered CropDiseaseAI achieving 95.47% test accuracy across 5 plants and 19 disease classes.</div>
+                </div>
+                <div class="h-box">
+                  <div class="h-icon-svg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL Icon" /></div>
+                  <div class="h-title">PostgreSQL & Data Engineering</div>
+                  <div class="h-desc">Architecting relational schemas, indexing, and query tuning for machine learning datasets.</div>
+                </div>
+                <div class="h-box">
+                  <div class="h-icon-svg">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  </div>
+                  <div class="h-title">2 Academic Research Papers</div>
+                  <div class="h-desc">Published research in IGI Global covering BCI Assistive Technologies and Culturally Sensitive Generative AI.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overview Sidebar Card -->
+            <div class="glass-card about-side-card reveal">
+              <div>
+                <h3>MLE Candidate Profile</h3>
+                <ul class="info-list">
+                  <li><span class="info-label">Target Role</span> <span class="info-val highlight-val">Machine Learning Engineer (MLE)</span></li>
+                  <li><span class="info-label">DL Framework</span> <span class="info-val highlight-val">PyTorch</span></li>
+                  <li><span class="info-label">Key ML Model</span> <span class="info-val highlight-val">CropDiseaseAI (95.47%)</span></li>
+                  <li><span class="info-label">Database</span> <span class="info-val highlight-val">PostgreSQL</span></li>
+                  <li><span class="info-label">Academic Status</span> <span class="info-val">7th Sem B.Tech CSE</span></li>
+                  <li><span class="info-label">CGPA</span> <span class="info-val">8.64 / 10.0</span></li>
+                  <li><span class="info-label">Institution</span> <span class="info-val">GIMT (MAKAUT)</span></li>
+                  <li><span class="info-label">Publications</span> <span class="info-val">2 Papers (IGI Global)</span></li>
+                  <li><span class="info-label">Status</span> <span class="info-val" style="color:var(--accent-green);">Open for MLE Hiring</span></li>
+                </ul>
+              </div>
+
+              <div style="margin-top:1.5rem;">
+                <a class="btn primary" href="#projects" style="width:100%; justify-content:center;">
+                  Explore MLE Repositories →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PROJECTS SECTION -->
+      <section id="projects" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Machine Learning <span class="gradient-text">Engineering Projects</span></h2>
+            <p class="section-subtitle">Real-world PyTorch deep learning models, computer vision systems, and database repositories from <a href="https://github.com/ipartzix" target="_blank" rel="noreferrer">github.com/ipartzix</a>.</p>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1: CropDiseaseAI -->
+<article class="glass-card project-card featured-project-card reveal">
+  <div class="project-top">
+    <div class="project-badge-row">
+      <span class="project-tag highlight-tag">FLAGSHIP ML PROJECT (95.47% ACCURACY)</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    </div>
+    <h3 class="project-title">CropDiseaseAI</h3>
+    <p class="project-desc">
+      A Deep Convolutional Neural Network engineered in <strong>PyTorch</strong> utilizing a fine-tuned <strong>EfficientNet-B0</strong> architecture for plant pathology detection. Achieved <strong>95.47% test dataset accuracy</strong> across 19 plant leaf disease classes.
+    </p>
+    <ul class="project-highlights">
+      <li><strong>95.47% Test Accuracy</strong> on test dataset benchmark across 19 classes</li>
+      <li>Fine-tuned pre-trained PyTorch EfficientNet-B0 pipeline</li>
+      <li>OpenCV image pre-processing & data augmentation pipeline</li>
+    </ul>
+  </div>
+  <div class="project-bottom">
+    <div class="project-tech-badges">
+      <span class="tech-pill highlight-pill">PyTorch</span>
+      <span class="tech-pill highlight-pill">EfficientNet-B0</span>
+      <span class="tech-pill highlight-pill">Transfer Learning</span>
+      <span class="tech-pill">Computer Vision</span>
+      <span class="tech-pill">OpenCV</span>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/ipartzix/CropDiseaseAI" target="_blank" rel="noreferrer" class="project-link-btn">
+        <span>GitHub CropDiseaseAI Repo</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+            <!-- Project 2: AI-ML-ENGINEERING-JOURNEY -->
+            <article class="glass-card project-card featured-project-card reveal">
+              <div class="project-top">
+                <div class="project-badge-row">
+                  <span class="project-tag highlight-tag">MLE EDUCATION</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8M8 12h8"></path></svg>
+                </div>
+                <h3 class="project-title">AI-ML-ENGINEERING-JOURNEY</h3>
+                <p class="project-desc">
+                  A comprehensive end-to-end AI/ML engineering codebase covering mathematical foundations, Machine Learning algorithms, Deep Learning (PyTorch), MLOps pipelines, and production architecture.
+                </p>
+                <ul class="project-highlights">
+                  <li>PyTorch model training loops & custom loss functions</li>
+                  <li>MLOps, model serving, and pipeline optimization</li>
+                  <li>Scalable software architecture for ML deployment</li>
+                </ul>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech-badges">
+                  <span class="tech-pill highlight-pill">Python</span>
+                  <span class="tech-pill highlight-pill">PyTorch</span>
+                  <span class="tech-pill">MLOps</span>
+                  <span class="tech-pill">NumPy</span>
+                  <span class="tech-pill">PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/ipartzix/AI-ML-ENGINEERING-JOURNEY" target="_blank" rel="noreferrer" class="project-link-btn">
+                    <span>GitHub Repo</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: SQL-Learning -->
+            <article class="glass-card project-card reveal">
+              <div class="project-top">
+                <div class="project-badge-row">
+                  <span class="project-tag">Database Systems for AI</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M21 19c0 1.66-4 3-9 3s-9-1.34-9-3"></path></svg>
+                </div>
+                <h3 class="project-title">SQL-Learning (PostgreSQL)</h3>
+                <p class="project-desc">
+                  Structured relational database repository documenting PostgreSQL schema design, B-tree indexing, complex query optimization, and database architecture for machine learning backends.
+                </p>
+                <ul class="project-highlights">
+                  <li>PostgreSQL schema normalization & indexing strategies</li>
+                  <li>Window functions, CTEs, and aggregation pipelines</li>
+                  <li>Data storage layer for ML model inference logs</li>
+                </ul>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech-badges">
+                  <span class="tech-pill highlight-pill">PostgreSQL</span>
+                  <span class="tech-pill">SQL</span>
+                  <span class="tech-pill">Data Infrastructure</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/ipartzix/SQL-Learning" target="_blank" rel="noreferrer" class="project-link-btn">
+                    <span>GitHub Repo</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: FAANG-DSA-Python -->
+            <article class="glass-card project-card reveal">
+              <div class="project-top">
+                <div class="project-badge-row">
+                  <span class="project-tag">Algorithmic Engineering</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-indigo)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                <h3 class="project-title">FAANG-DSA-Python</h3>
+                <p class="project-desc">
+                  Data Structures & Algorithmic implementations in Python & C focused on computational complexity optimization, memory efficiency, and complex problem-solving.
+                </p>
+                <ul class="project-highlights">
+                  <li>Graph algorithms, DP, Heap & Tree traversals</li>
+                  <li>Optimized space/time complexity bounds</li>
+                  <li>Core CS algorithmic rigor</li>
+                </ul>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech-badges">
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">C</span>
+                  <span class="tech-pill">DSA</span>
+                  <span class="tech-pill">Algorithms</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/ipartzix/FAANG-DSA-Python" target="_blank" rel="noreferrer" class="project-link-btn">
+                    <span>GitHub Repo</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 5: Film Fusion -->
+            <article class="glass-card project-card reveal">
+              <div class="project-top">
+                <div class="project-badge-row">
+                  <span class="project-tag">Generative AI Web App</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                </div>
+                <h3 class="project-title">Film Fusion</h3>
+                <p class="project-desc">
+                  AI-driven movie recommendation engine integrating Google Gemini LLM API for natural language prompt processing with TMDB REST API.
+                </p>
+                <ul class="project-highlights">
+                  <li>Gemini AI LLM prompt engineering</li>
+                  <li>Async REST API integration & Vercel deployment</li>
+                </ul>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech-badges">
+                  <span class="tech-pill">JavaScript</span>
+                  <span class="tech-pill">Gemini AI</span>
+                  <span class="tech-pill">TMDB API</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://film-fusion-001.vercel.app/" target="_blank" rel="noreferrer" class="project-link-btn">
+                    <span>Live Demo</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                  <a href="https://github.com/ipartzix/Film-Fusion" target="_blank" rel="noreferrer" class="project-link-btn" style="color:var(--text-muted);">
+                    <span>Code</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 6: Face Detection OpenCV -->
+            <article class="glass-card project-card reveal">
+              <div class="project-top">
+                <div class="project-badge-row">
+                  <span class="project-tag">Computer Vision</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </div>
+                <h3 class="project-title">Face Detection (OpenCV)</h3>
+                <p class="project-desc">
+                  Real-time video feed computer vision application utilizing OpenCV and Haar Cascade classifiers for facial feature extraction and bounding box tracking.
+                </p>
+                <ul class="project-highlights">
+                  <li>Real-time frame processing & landmark detection</li>
+                  <li>Matrix manipulation & video stream pipeline</li>
+                </ul>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech-badges">
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">OpenCV</span>
+                  <span class="tech-pill">NumPy</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/ipartzix/Face-Detection-Using-OpenCV" target="_blank" rel="noreferrer" class="project-link-btn">
+                    <span>Code Repository</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL STACK SECTION -->
+      <section id="skills" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Technical <span class="gradient-text">MLE Stack</span></h2>
+            <p class="section-subtitle">Proficiency across PyTorch deep learning, computer vision, PostgreSQL databases, and core CS fundamentals.</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs" id="skillsFilterTabs" role="tablist">
+            <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Stack</button>
+            <button class="tab-btn" data-filter="aiml" role="tab">Deep Learning & MLE (PyTorch)</button>
+            <button class="tab-btn" data-filter="languages" role="tab">Languages</button>
+            <button class="tab-btn" data-filter="cs" role="tab">Core CS & Systems</button>
+            <button class="tab-btn" data-filter="tools" role="tab">Database & Infrastructure</button>
+          </div>
+
+          <div class="skills-grid">
+            <!-- DL & MLE Card -->
+            <div class="glass-card skill-category-card reveal" data-category="aiml">
+              <h3 class="category-title">Deep Learning & MLE Stack</h3>
+              <div class="tech-icon-grid">
+                <div class="tech-card featured-tech" title="PyTorch (Primary Deep Learning Framework)">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch Logo" />
+                  <span>PyTorch</span>
+                  <span class="tech-star">PRIMARY</span>
+                </div>
+                <div class="tech-card" title="OpenCV">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV Logo" />
+                  <span>OpenCV</span>
+                </div>
+                <div class="tech-card" title="Scikit-Learn">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" alt="Scikit-learn Logo" />
+                  <span>Scikit-learn</span>
+                </div>
+                <div class="tech-card" title="NumPy">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy Logo" />
+                  <span>NumPy</span>
+                </div>
+                <div class="tech-card" title="Pandas">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas Logo" />
+                  <span>Pandas</span>
+                </div>
+                <div class="tech-card featured-tech" title="PostgreSQL (Primary Relational Database)">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL Logo" />
+                  <span>PostgreSQL</span>
+                  <span class="tech-star">PRIMARY</span>
+                </div>
+                <div class="tech-card" title="TensorFlow">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow Logo" />
+                  <span>TensorFlow</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Languages Card -->
+            <div class="glass-card skill-category-card reveal" data-category="languages">
+              <h3 class="category-title">Programming Languages</h3>
+              <div class="tech-icon-grid">
+                <div class="tech-card" title="Python">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo" />
+                  <span>Python</span>
+                </div>
+                <div class="tech-card" title="C++">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Logo" />
+                  <span>C++</span>
+                </div>
+                <div class="tech-card" title="Java">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo" />
+                  <span>Java</span>
+                </div>
+                <div class="tech-card" title="C">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C Logo" />
+                  <span>C</span>
+                </div>
+                <div class="tech-card" title="JavaScript">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo" />
+                  <span>JavaScript</span>
+                </div>
+                <div class="tech-card" title="Verilog HDL">
+                  <img src="https://raw.githubusercontent.com/PKief/vscode-material-icon-theme/main/icons/verilog.svg" alt="Verilog Logo" />
+                  <span>Verilog</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Core CS Card -->
+            <div class="glass-card skill-category-card reveal" data-category="cs">
+              <h3 class="category-title">Core CS & Systems</h3>
+              <div class="cs-topics-list">
+                <div class="cs-topic-item">Data Structures & Algorithms (DSA)</div>
+                <div class="cs-topic-item">Operating Systems (OS) & Memory Management</div>
+                <div class="cs-topic-item">Relational Database Architecture (PostgreSQL & Indexing)</div>
+                <div class="cs-topic-item">Computer Networks (CN)</div>
+                <div class="cs-topic-item">Object-Oriented Programming (OOP)</div>
+                <div class="cs-topic-item">ML Pipeline Serving & Low-Latency Model Inference</div>
+              </div>
+            </div>
+
+            <!-- Database & Infrastructure Card (Symmetrical 2x2 Grid) -->
+            <div class="glass-card skill-category-card reveal" data-category="tools">
+              <h3 class="category-title">Database & Infrastructure</h3>
+              <div class="tech-icon-grid">
+                <div class="tech-card featured-tech" title="PostgreSQL Database System">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL Logo" />
+                  <span>PostgreSQL</span>
+                  <span class="tech-star">PRIMARY</span>
+                </div>
+                <div class="tech-card" title="Linux Operating System">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux Logo" />
+                  <span>Linux</span>
+                </div>
+                <div class="tech-card" title="Git Version Control">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git Logo" />
+                  <span>Git</span>
+                </div>
+                <div class="tech-card" title="GitHub Code Hosting">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub Logo" />
+                  <span>GitHub</span>
+                </div>
+                <div class="tech-card" title="VS Code Editor">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code Logo" />
+                  <span>VS Code</span>
+                </div>
+                <div class="tech-card" title="Flask Python Framework">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask Logo" />
+                  <span>Flask</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH & PUBLICATIONS SECTION (2 SEPARATE CARDS) -->
+      <section id="publications" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Research & <span class="gradient-text">Publications (2)</span></h2>
+            <p class="section-subtitle">Peer-reviewed academic research published in Brain-Computer Interfaces and Generative AI systems.</p>
+          </div>
+
+          <div class="publications-list-grid">
+            <!-- Paper 1 -->
+            <div class="glass-card pub-card reveal">
+              <span class="pub-tag">PEER-REVIEWED PUBLICATION 1 · IGI GLOBAL</span>
+              <h3 class="pub-title">Training BCI-Based Assistive Technology for People with Disabilities</h3>
+
+              <p class="pub-authors">
+                Authors: <strong>Partha Paul</strong>, Rupam Hazra, Parag Chatterjee, Soumen Ghosh, Sudeep Biswas
+              </p>
+
+              <p class="pub-venue">Published in <strong>IGI Global</strong> Academic Publishing</p>
+
+              <p class="pub-summary-text" style="font-size:0.96rem; color:var(--text-muted); margin-bottom:1.5rem; border-left:3px solid var(--accent-cyan); padding-left:1rem; background:rgba(255,255,255,0.02); padding-top:0.5rem; padding-bottom:0.5rem; border-radius:0 8px 8px 0;">
+                <strong>Summary:</strong> Developed a framework for Brain-Computer Interface (BCI) systems, focusing on optimizing neural signal processing to enhance accessibility for individuals with severe motor impairments.
+              </p>
+
+              <div class="pub-highlights">
+                <div class="pub-h-item">
+                  <div class="pub-h-val">BCI Framework</div>
+                  <div class="pub-h-lbl">Brain-Computer Interface</div>
+                </div>
+                <div class="pub-h-item">
+                  <div class="pub-h-val">Signal Processing</div>
+                  <div class="pub-h-lbl">EEG Neural Decoding</div>
+                </div>
+                <div class="pub-h-item">
+                  <div class="pub-h-val">Assistive AI</div>
+                  <div class="pub-h-lbl">Human-Computer Interaction</div>
+                </div>
+              </div>
+
+              <div>
+                <a class="btn primary" href="https://www.igi-global.com/affiliate/partha-paul/514208" target="_blank" rel="noreferrer">
+                  <span>View Publication on IGI Global</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Paper 2 -->
+            <div class="glass-card pub-card reveal" style="margin-top:2rem;">
+              <span class="pub-tag highlight-tag">PEER-REVIEWED PUBLICATION 2 · IGI GLOBAL (GENERATIVE AI)</span>
+              <h3 class="pub-title">Branding and Identity Through Culturally Sensitive Generative AI</h3>
+
+              <p class="pub-authors">
+                Authors: <strong>Partha Paul</strong>, Rupam Hazra, Parag Chatterjee, Soumen Ghosh
+              </p>
+
+              <p class="pub-venue">Published in <strong>IGI Global</strong> Academic Publishing</p>
+
+              <p class="pub-summary-text" style="font-size:0.96rem; color:var(--text-muted); margin-bottom:1.5rem; border-left:3px solid var(--accent-purple); padding-left:1rem; background:rgba(255,255,255,0.02); padding-top:0.5rem; padding-bottom:0.5rem; border-radius:0 8px 8px 0;">
+                <strong>Summary:</strong> Investigated the implementation of Generative AI in branding, focusing on fine-tuning models to respect cultural nuances and produce ethically aligned visual & textual brand identities.
+              </p>
+
+              <div class="pub-highlights">
+                <div class="pub-h-item">
+                  <div class="pub-h-val">Generative AI</div>
+                  <div class="pub-h-lbl">Model Fine-Tuning</div>
+                </div>
+                <div class="pub-h-item">
+                  <div class="pub-h-val">Cultural AI Ethics</div>
+                  <div class="pub-h-lbl">Nuanced Alignment</div>
+                </div>
+                <div class="pub-h-item">
+                  <div class="pub-h-val">IGI Global</div>
+                  <div class="pub-h-lbl">Chapter Publication</div>
+                </div>
+              </div>
+
+              <div>
+                <a class="btn primary" href="https://www.igi-global.com/gateway/chapter/400546" target="_blank" rel="noreferrer">
+                  <span>View Publication on IGI Global</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION SECTION -->
+      <section id="education" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Academic <span class="gradient-text">Education & CGPA</span></h2>
+            <p class="section-subtitle">Academic record and Computer Science Engineering degree timeline.</p>
+          </div>
+
+          <div class="timeline">
+            <!-- B.Tech -->
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+              <div class="glass-card timeline-content">
+                <div class="edu-date">2023 – 2027 (7TH SEMESTER / 4TH YEAR)</div>
+                <h3 class="edu-degree">B.Tech in Computer Science & Engineering</h3>
+                <p class="edu-inst"><strong>Global Institute of Management and Technology (GIMT)</strong></p>
+                <p class="edu-detail">Affiliated to MAKAUT, WB | Specialization: Machine Learning & Core CS</p>
+                <div style="margin-top:0.8rem;">
+                  <span class="edu-score-pill">Current CGPA: 8.64 / 10.0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 12th Grade -->
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+              <div class="glass-card timeline-content">
+                <div class="edu-date">COMPLETED 2023</div>
+                <h3 class="edu-degree">Higher Secondary (12th Grade)</h3>
+                <p class="edu-inst"><strong>Chakdaha Purbachal Vidhyapith (HS)</strong></p>
+                <p class="edu-detail">WBCHSE | Stream: Pure Science</p>
+                <div style="margin-top:0.8rem;">
+                  <span class="edu-score-pill">Percentage: 68%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10th Grade -->
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+              <div class="glass-card timeline-content">
+                <div class="edu-date">COMPLETED 2021</div>
+                <h3 class="edu-degree">Secondary (10th Grade)</h3>
+                <p class="edu-inst"><strong>Chakdaha Purbachal Vidhyapith (HS)</strong></p>
+                <p class="edu-detail">West Bengal Board of Secondary Education (WBBSE)</p>
+                <div style="margin-top:0.8rem;">
+                  <span class="edu-score-pill">Percentage: 86%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
+      <section id="resume" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Achievements & <span class="gradient-text">Certifications</span></h2>
+            <p class="section-subtitle">Competitions, hackathons, and verified technical credentials.</p>
+          </div>
+
+          <div class="glass-card pub-card reveal" style="padding:2.2rem;">
+            <div class="two-col" style="gap:2rem;">
+              <div>
+                <h3 style="font-size:1.4rem; color:var(--text-main); margin-bottom:1rem;">Key MLE Achievements</h3>
+                <ul class="cs-topics-list" style="margin-top:0;">
+                  <li class="cs-topic-item">Developed <strong>CropDiseaseAI (PyTorch CNN) achieving 95.47% test accuracy</strong></li>
+                  <li class="cs-topic-item"><strong>Selected Team Member for Smart India Hackathon (SIH)</strong> — AI Category</li>
+                  <li class="cs-topic-item">Published <strong>2 Peer-Reviewed Academic Papers in IGI Global</strong></li>
+                  <li class="cs-topic-item">Active GitHub profile with open-source Deep Learning & Systems repos</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 style="font-size:1.4rem; color:var(--text-main); margin-bottom:0.5rem;">Verified Certifications</h3>
+                <p style="margin-bottom:1rem;">
+                  <a class="btn outline sm" href="https://learn.microsoft.com/en-us/users/ipartzix" target="_blank" rel="noreferrer" style="margin-top:0.4rem;">
+                    <span>View Badges on Microsoft Learn →</span>
+                  </a>
+                </p>
+                <ul class="project-highlights" style="font-size:0.92rem;">
+                  <li><strong>Microsoft Learn:</strong> Official MLE & AI Learning Paths</li>
+                  <li><strong>Microsoft Azure:</strong> Azure AI Fundamentals</li>
+                  <li><strong>Artificial Intelligence:</strong> Foundations of AI & Deep Learning</li>
+                  <li><strong>Core Programming:</strong> Get Started with C++ & Python</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Get In <span class="gradient-text">Touch</span></h2>
+            <p class="section-subtitle">Feel free to reach out for Machine Learning Engineer (MLE) roles, internships, or technical collaborations.</p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Contact Cards -->
+            <div class="glass-card contact-info-card reveal">
+              <div>
+                <h3>Connect with Partha</h3>
+                <p style="margin-top:0.8rem;">
+                  Actively interviewing for Machine Learning Engineer (MLE) positions. Reach out directly or connect via social platforms!
+                </p>
+
+                <div class="contact-methods">
+                  <div class="c-method-item">
+                    <div class="c-icon-box">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <div class="c-details">
+                      <span class="c-lbl">Direct Email</span>
+                      <a href="mailto:parthapaul2705@gmail.com" class="c-val">parthapaul2705@gmail.com</a>
+                    </div>
+                  </div>
+
+                  <div class="c-method-item">
+                    <div class="c-icon-box">
+                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub Logo" style="width:20px; height:20px;" />
+                    </div>
+                    <div class="c-details">
+                      <span class="c-lbl">GitHub</span>
+                      <a href="https://github.com/ipartzix" target="_blank" rel="noreferrer" class="c-val">github.com/ipartzix</a>
+                    </div>
+                  </div>
+
+                  <div class="c-method-item">
+                    <div class="c-icon-box">
+                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn Logo" style="width:20px; height:20px;" />
+                    </div>
+                    <div class="c-details">
+                      <span class="c-lbl">LinkedIn</span>
+                      <a href="https://www.linkedin.com/in/ipartzix" target="_blank" rel="noreferrer" class="c-val">linkedin.com/in/ipartzix</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <button class="btn outline" id="copyEmailBtn" style="width:100%; justify-content:center;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Email Address</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <div class="glass-card contact-form-card reveal">
+              <form id="contactForm">
+                <h3>Send a message</h3>
+                <p style="font-size:0.88rem; margin-bottom:1.5rem;">Direct dispatch to default mail client.</p>
+
+                <div class="form-group">
+                  <label for="c-name">Your Name</label>
+                  <input id="c-name" class="form-control" type="text" placeholder="e.g. Hiring Manager" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="c-email">Your Email</label>
+                  <input id="c-email" class="form-control" type="email" placeholder="e.g. recruiter@company.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="c-message">Message</label>
+                  <textarea id="c-message" class="form-control" rows="5" placeholder="Hi Partha, I reviewed your CropDiseaseAI project and publications. We would love to discuss an MLE role..." required></textarea>
+                </div>
+
+                <div style="display:flex; gap:1rem;">
+                  <button class="btn primary" type="submit" style="flex:1; justify-content:center;">
+                    <span>Send Message</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                  </button>
+                  <button class="btn outline" type="reset" style="justify-content:center;">Reset</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
       <div class="wrap footer-inner">
-        <div>© <span id="year"></span> Partha Paul — All rights reserved.</div>
+        <div>© <span id="year"></span> Partha Paul — Machine Learning Engineer (MLE). All rights reserved.</div>
         <div class="footer-links">
-          <a href="https://twitter.com/ipartzix" target="_blank">Twitter</a>
-          <a href="https://leetcode.com/ipartzix" target="_blank">LeetCode</a>
-          <a href="https://www.hackerrank.com/profile/ipartzix_" target="_blank"
-            >HackerRank</a
-          >
+          <a href="https://twitter.com/ipartzix" target="_blank" rel="noreferrer">Twitter</a>
+          <a href="https://leetcode.com/ipartzix" target="_blank" rel="noreferrer">LeetCode</a>
+          <a href="https://www.hackerrank.com/profile/ipartzix_" target="_blank" rel="noreferrer">HackerRank</a>
+          <a href="https://github.com/ipartzix" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
     </footer>
 
+    <!-- Command Palette Modal -->
+    <div id="cmdModal" class="cmd-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search Modal">
+      <div class="cmd-modal-box">
+        <div class="cmd-input-wrapper">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="cmdInput" placeholder="Type to search PyTorch, CropDiseaseAI, PostgreSQL, 2 Publications..." />
+          <span class="kbd-badge">ESC to close</span>
+        </div>
+        <div class="cmd-results" id="cmdResults"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- JavaScript File -->
     <script src="script.js"></script>
   </body>
 </html>
